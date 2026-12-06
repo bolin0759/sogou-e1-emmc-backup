@@ -1,0 +1,27 @@
+设备: 搜狗 AI 录音笔 E1 (SogouE1)
+SoC: Rockchip RK3308 (4x Cortex-A35, aarch64)
+存储: eMMC 29.6 GiB (/dev/mmcblk0), dtb = rockchip,rk3308-evb-dmic-pdm-v13
+系统: Buildroot 2018.02-rc3, Linux 4.4.143 (#7 SMP PREEMPT 2020-07-14)
+环境: adb shell 直接 root, 无 SELinux 限制
+
+分区表 (单位: 512B 块 / 1K 块):
+  mmcblk0          30310400 KB  整盘
+  mmcblk0p1            2048 KB  (内容未知/未挂载, 疑似 uboot 或保留)
+  mmcblk0p2            2048 KB  (同上)
+  mmcblk0p3            1024 KB  (同上)
+  mmcblk0p4           20480 KB  (同上)
+  mmcblk0p5           20480 KB  (同上)
+  mmcblk0p6          409600 KB  /           squashfs 只读根文件系统
+  mmcblk0p7          409600 KB  未挂载      rootfs 备份/A-B 分区
+  mmcblk0p8           65536 KB  /oem        ext2
+  mmcblk0p9         1048576 KB  /userdata   ext2
+  mmcblk0p10       28326895 KB  /mnt/sdcard ext2 (用户录音/文件, 未备份)
+  mmcblk0boot0/1       4096 KB  eMMC boot 分区 (未备份)
+  mmcblk0rpmb          4096 KB  RPMB (未备份)
+
+备份内容:
+  mmcblk0_first4MB.bin   整盘前 4MB (MBR/GPT + idbloader/u-boot, 含分区表原始数据)
+  mmcblk0p1..p9.img      上述 p1-p9 分区完整 dd 镜像
+  MD5SUMS.txt            设备端原始 md5 校验值, 全部校验通过
+
+未备份: p10 用户数据 (27GB), boot0/boot1, rpmb  —— 如需可另行导出

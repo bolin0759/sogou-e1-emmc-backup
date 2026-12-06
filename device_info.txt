@@ -1,0 +1,40 @@
+major minor  #blocks  name
+
+ 179        0   30310400 mmcblk0
+ 179        1       2048 mmcblk0p1
+ 179        2       2048 mmcblk0p2
+ 179        3       1024 mmcblk0p3
+ 179        4      20480 mmcblk0p4
+ 179        5      20480 mmcblk0p5
+ 179        6     409600 mmcblk0p6
+ 179        7     409600 mmcblk0p7
+ 179        8      65536 mmcblk0p8
+ 179        9    1048576 mmcblk0p9
+ 179       10   28326895 mmcblk0p10
+ 179       96       4096 mmcblk0rpmb
+ 179       64       4096 mmcblk0boot1
+ 179       32       4096 mmcblk0boot0
+---
+/dev/mmcblk0p6 on / type squashfs (ro,relatime)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=251016k,nr_inodes=62754,mode=755)
+proc on /proc type proc (rw,relatime)
+devpts on /dev/pts type devpts (rw,relatime,gid=5,mode=620)
+tmpfs on /dev/shm type tmpfs (rw,relatime,size=251176k,nr_inodes=62794,mode=777)
+tmpfs on /tmp type tmpfs (rw,relatime,size=251176k,nr_inodes=62794)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,relatime,size=251176k,nr_inodes=62794,mode=755)
+sysfs on /sys type sysfs (rw,relatime)
+debug on /sys/kernel/debug type debugfs (rw,relatime)
+pstore on /sys/fs/pstore type pstore (rw,relatime)
+/dev/mmcblk0p8 on /oem type ext2 (rw,relatime)
+/dev/mmcblk0p9 on /userdata type ext2 (rw,relatime,errors=continue)
+/dev/mmcblk0p10 on /mnt/sdcard type ext2 (rw,relatime,errors=continue)
+none on /sys/kernel/config type configfs (rw,relatime)
+adb on /dev/usb-ffs/adb type functionfs (rw,relatime)
+---
+RK_MODEL=RKXXXX_RETROGAME
+RK_VERSION=V1.0.0
+RK_OTA_HOST=172.16.21.205:8080
+---
+rockchip,rk3308-evb-dmic-pdm-v13
+rockchip,rk3308
+Linux rockchip 4.4.143 #7 SMP PREEMPT Tue Jul 14 12:59:56 CST 2020 aarch64 GNU/Linux

@@ -1,0 +1,11 @@
+c2d57d62a3d1f2470157f05c1f00aeff  mmcblk0_first4MB.bin
+c0e1095c8bd3633bfc8f6d18cf1dd156  mmcblk0p1.img
+cd3a9518a55400c9c8c30b6ec4fc386c  mmcblk0p2.img
+76ae65320f7541fa3591282583017c98  mmcblk0p3.img
+edc4c7664e396ac034b2c45be3a1d5fb  mmcblk0p4.img
+e83b0655a698c561580a8a99f7fcb408  mmcblk0p5.img
+8f96cb013eb8641eb7cbcdb686f6cf0d  mmcblk0p6.img
+e087a9848101b5d44dcf89409c0fde1b  mmcblk0p7.img
+77dea78da09ead77676cb6c3f7e86b03  mmcblk0p8.img
+b5cfa9d6c8febd618f91ac2843d50a1c  mmcblk0boot0.img
+b5cfa9d6c8febd618f91ac2843d50a1c  mmcblk0boot1.img
