@@ -17,6 +17,7 @@
 
 > 镜像在 [Release](https://github.com/bolin0759/sogou-e1-emmc-backup/releases/tag/backup-20251206) 里，
 > 仓库本身只存文档和脚本（单个分区 400 MiB，超过 GitHub 的 100 MiB 文件上限）。
+> Release 附件走 GitHub 的 CDN（`release-assets.githubusercontent.com`），国内下载可能较慢，必要时自备代理/加速。
 >
 > **一句话原则**：只写 `p4`~`p7`（boot/system），**不要写 `mmcblk0_first4MB.bin`**，
 > 这样不会碰分区表，也不会丢你自己机器的 SN / MAC / 激活信息。
