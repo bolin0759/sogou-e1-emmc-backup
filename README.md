@@ -1,5 +1,7 @@
 # Sogou E1 eMMC 分区备份（2025-12-06）
 
+简体中文 | [English](README.en.md)
+
 搜狗 AI 录音笔 **E1（SogouE1）** 的 eMMC 分区级备份存档。
 设备已 root（adb shell 直接 root，无 SELinux 限制），通过 `dd` 从块设备原样导出。
 
@@ -39,7 +41,7 @@
 
 | 文件 | 大小 | 分区 | 说明 |
 |---|---:|---|---|
-| `mmcblk0_first4MB.bin` | 4 MiB | — | 整盘前 4 MiB：MBR/GPT、idbloader、u-boot、vendor storage（**已脱敏**） |
+| `mmcblk0_first4MB.bin` | 4 MiB | — | 整盘前 4 MiB：MBR/GPT、idbloader（多份冗余）、vendor storage（**已脱敏**） |
 | `mmcblk0p1.img` | 2 MiB | uboot | u-boot 镜像 |
 | `mmcblk0p2.img` | 2 MiB | trust | trust 镜像（ATF/BL31） |
 | `mmcblk0p3.img` | 1 MiB | misc | misc / BCB |
@@ -49,7 +51,7 @@
 | `mmcblk0p7.img` | 400 MiB | system_b | 根文件系统备份槽（squashfs） |
 | `mmcblk0p8.img` | 64 MiB | oem | ext2，工厂音频自测脚本与测试音频 |
 | `MD5SUMS.txt` | — | — | 上表全部文件的 MD5 |
-| `QUICKSTART.md` | — | — | 最常用场景的三段命令 |
+| `QUICKSTART.md` / `README.en.md` | — | — | 最常用场景的三段命令 / 英文说明 |
 | `flash_adb.sh` | — | — | adb 刷写脚本（预演/校验/防覆盖当前槽） |
 | `RESTORE.md` / `SANITIZATION.md` | — | — | 完整救砖步骤 / 敏感数据处理记录 |
 | `device_info.txt` | — | — | 设备端 `/proc/partitions` 原始输出 |
