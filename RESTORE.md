@@ -59,8 +59,22 @@ adb reboot
 | 启动器（uboot/trust）损坏 | `p1`+`p2`，或直接用场景 B |
 
 A/B 槽说明：设备每次启动会执行 `S99_bootcontrol` → `updateEngine --misc=now`，
-把当前槽标记为可启动。当前槽信息在 `misc`（p3）里。若只是 B 槽被写坏、A 槽完好，
-可以只切回 A 槽而不刷机：
+把当前槽标记为可启动。当前槽信息在 `misc`（p3）里。
+
+> ⚠️ **不要覆盖正在运行的那个 system 分区**：根文件系统就在 p6 或 p7 上，
+> 边运行边 `dd` 会 I/O 错误甚至半写。正确顺序是「先写非当前槽 → 切槽 → 再写另一个」：
+>
+> ```bash
+> # 例：当前从 A 槽启动，要恢复 A 槽原厂系统
+> adb push mmcblk0p7.img /mnt/sdcard/system_b.img
+> adb shell "dd if=/mnt/sdcard/system_b.img of=/dev/block/mmcblk0p7 bs=1M conv=fsync"
+> adb shell "/usr/bin/updateEngine --misc=other --reboot"   # 切到 B 槽
+> # 重启后确认已在 B 槽，再写 p6(system_a)，最后切回 A
+> ```
+>
+> 或者直接用 MaskROM（场景 B）写，不受挂载状态影响。
+
+若只是 B 槽被写坏、A 槽完好，可以只切回 A 槽而不刷机：
 
 ```bash
 adb shell "/usr/bin/updateEngine --misc=other --reboot"
