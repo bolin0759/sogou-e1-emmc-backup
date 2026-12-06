@@ -32,6 +32,7 @@
 | `mmcblk0p7.img` | 400 MiB | system_b | 根文件系统备份槽（squashfs） |
 | `mmcblk0p8.img` | 64 MiB | oem | ext2，工厂音频自测脚本与测试音频 |
 | `MD5SUMS.txt` | — | — | 上表全部文件的 MD5 |
+| `RESTORE.md` / `SANITIZATION.md` | — | — | 救砖步骤 / 敏感数据处理记录 |
 | `device_info.txt` | — | — | 设备端 `/proc/partitions` 原始输出 |
 | `PARTITION_MAP.txt` | — | — | 分区/挂载点分析 |
 | `parameter.txt` | — | — | Rockchip 分区参数（GPT 布局） |
@@ -72,20 +73,44 @@ md5sum -c MD5SUMS.txt
 `mmcblk0_first4MB.bin` 是脱敏后的文件，MD5 与设备原始 dump **不同**；
 `mmcblk0p1.img` ~ `mmcblk0p8.img` 的 MD5 与设备端 `md5sum` 结果一致（备份时已逐项校验通过）。
 
-## 还原
+## 能不能救砖 / 恢复原厂？
 
-设备可通过 adb（root）直接操作块设备，最稳妥的做法是推送到 `/tmp` 再 `dd`：
+本备份包含**完整启动链**（idbloader、uboot、trust、misc、boot_a/b）和**全部固件分区**
+（system_a/b、oem），因此可以把固件恢复到原厂状态。分三种情况：
+
+| 设备状态 | 能否恢复 | 说明 |
+|---|---|---|
+| 系统能启动、adb 可连 | ✅ | `dd` 写回对应分区即可，见 [RESTORE.md](RESTORE.md) |
+| 系统起不来，但能进 MaskROM | ✅（需额外 loader） | 用 `rkdeveloptool` 按偏移写回；**RK3308 loader 不在本备份内** |
+| eMMC/主控硬件损坏 | ❌ | 备份救不了 |
+
+需要注意的边界：
+
+- **userdata（1 GiB）与 sdcard（27 GiB）不在备份内**：前者是个人数据，后者是录音。
+  恢复固件不需要它们；不格式化就不会丢。
+- **vendor storage（SN/蓝牙 MAC/激活串）已在 `mmcblk0_first4MB.bin` 中清零**：
+  恢复后设备没有原厂标识。要保留标识，请用本地原始 dump（本仓库版不含）。
+- 本备份**不是**一键刷机包：没有 Rockchip loader / OTA 镜像。
+  MaskROM 模式下必须自备 `rk3308_loader_v*.bin`。
+
+## 还原步骤
+
+推送到 `/tmp` 不可行（E1 的 `/tmp` 是约 245 MB 的 tmpfs，放不下 400 MiB 镜像），
+请推到 `/mnt/sdcard`：
 
 ```bash
-adb push mmcblk0p6.img /tmp/system_a.img
-adb shell "dd if=/tmp/system_a.img of=/dev/block/mmcblk0p6 bs=1M conv=fsync"
+adb push mmcblk0p6.img /mnt/sdcard/system_a.img
+adb shell "dd if=/mnt/sdcard/system_a.img of=/dev/block/mmcblk0p6 bs=1M conv=fsync"
+adb shell sync && adb reboot
 ```
 
-> - 写入 `p1`~`p3`（uboot/trust/misc）风险最高，写错会变砖，务必先确认设备型号与分区号完全一致。
+完整的分区偏移表、按症状选择分区、MaskROM 恢复、A/B 槽处理，见
+**[RESTORE.md](RESTORE.md)**。
+
+> - 写入 `p1`~`p3`（uboot/trust/misc）风险最高，写错会变砖，务必确认分区号完全一致。
 > - `mmcblk0_first4MB.bin` 写入会清空 vendor storage（SN/MAC/激活信息）。
->   若要保留本机标识，请使用自己的原始 dump，不要用本仓库的脱敏版本。
-> - 写入前确认 `mmcblk0p6/p7` 的 A/B 槽关系（当前系统槽见 `PARTITION_MAP.txt`）。
-> - `p6`/`p7` 为 squashfs（只读），无需挂载即可按分区整块写回。
+> - 写入前确认 `mmcblk0p6/p7` 的 A/B 槽关系（当前槽记录在 `misc` 分区）。
+> - `p6`/`p7` 为 squashfs（只读），整块写回即可，无需挂载。
 
 ## 免责声明
 
