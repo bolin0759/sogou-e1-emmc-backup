@@ -5,6 +5,22 @@
 
 > 这是**个人设备的备份存档**，不是官方固件包。固件版权归原厂所有，见 [NOTICE.md](NOTICE.md)。
 
+## 开始使用
+
+| 你的情况 | 看这里 |
+|---|---|
+| 系统坏了，但还能开机、adb 能连 | ✅ **[QUICKSTART.md](QUICKSTART.md)** —— 三段命令直接刷回 |
+| 想用脚本（自动选槽、校验、防误刷） | ✅ `bash flash_adb.sh --slot a`（默认预演，加 `--yes` 才写） |
+| 黑砖，只能进 MaskROM | ✅ **[RESTORE.md](RESTORE.md)** 场景 B（需自备 RK3308 loader） |
+| 想先确认镜像/分区/偏移 | ✅ [RESTORE.md](RESTORE.md) 的分区表（已用 GPT 核对） |
+| 关心隐私处理 | ✅ [SANITIZATION.md](SANITIZATION.md) |
+
+> 镜像在 [Release](https://github.com/bolin0759/sogou-e1-emmc-backup/releases/tag/backup-20251206) 里，
+> 仓库本身只存文档和脚本（单个分区 400 MiB，超过 GitHub 的 100 MiB 文件上限）。
+>
+> **一句话原则**：只写 `p4`~`p7`（boot/system），**不要写 `mmcblk0_first4MB.bin`**，
+> 这样不会碰分区表，也不会丢你自己机器的 SN / MAC / 激活信息。
+
 ## 设备信息
 
 | 项目 | 值 |
@@ -32,7 +48,9 @@
 | `mmcblk0p7.img` | 400 MiB | system_b | 根文件系统备份槽（squashfs） |
 | `mmcblk0p8.img` | 64 MiB | oem | ext2，工厂音频自测脚本与测试音频 |
 | `MD5SUMS.txt` | — | — | 上表全部文件的 MD5 |
-| `RESTORE.md` / `SANITIZATION.md` | — | — | 救砖步骤 / 敏感数据处理记录 |
+| `QUICKSTART.md` | — | — | 最常用场景的三段命令 |
+| `flash_adb.sh` | — | — | adb 刷写脚本（预演/校验/防覆盖当前槽） |
+| `RESTORE.md` / `SANITIZATION.md` | — | — | 完整救砖步骤 / 敏感数据处理记录 |
 | `device_info.txt` | — | — | 设备端 `/proc/partitions` 原始输出 |
 | `PARTITION_MAP.txt` | — | — | 分区/挂载点分析 |
 | `parameter.txt` | — | — | Rockchip 分区参数（GPT 布局） |
